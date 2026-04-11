@@ -1,0 +1,38 @@
+Walker "Ours" environment diagnostics
+Date: 2026-04-11
+
+Machine
+- `uname -a` -> `Darwin what.local 24.1.0 Darwin Kernel Version 24.1.0 ... arm64`
+
+Python discovery
+- `python` -> not found
+- `python3` -> `/Library/Frameworks/Python.framework/Versions/3.12/bin/python3`
+- `python3 -V` -> `Python 3.12.4`
+- no `python3.7`, `python3.8`, `python3.9`, or `python3.10` found
+- no `conda` found
+
+Package/import checks in available `python3`
+- `import hydra` -> ModuleNotFoundError
+- `import gym` -> ModuleNotFoundError
+- `import dm_control` -> ModuleNotFoundError
+- `import mujoco_py` -> ModuleNotFoundError
+- `import torch` -> OpenMP shared-memory failure before normal import completed
+
+Repo-declared environment
+- `conda_env.yml` requests:
+  - `python=3.6`
+  - `pytorch=1.4.0`
+  - `cudatoolkit=10.1`
+  - `git+https://github.com/deepmind/dm_control.git@python3.6_eol`
+  - `git+https://github.com/facebookresearch/hydra@0.11_branch`
+
+MuJoCo checks
+- `~/.mujoco` -> not present
+- no MuJoCo installation or `mjkey.txt` found under `/usr/local`, `/opt/homebrew`, or `/Applications`
+
+Artifact scan result before creating `results/walker/ours`
+- no `exp/`, `outputs/`, `results/`, `tb/`, `wandb/`, `train.csv`, `eval.csv`, `metadata.pkl`, `*.pt`, `*.pth`, or `*.tfevents*` were found in the workspace
+
+Conclusion
+- No usable local Walker "Ours" results existed to validate.
+- Reproduction is blocked on full environment provisioning rather than a small repo fix.

@@ -15,6 +15,7 @@ _build/
 *.pth
 .pytype/
 git_rewrite_commit_history.sh
+/.ssh
 
 # Setuptools distribution and build folders.
 /dist/
@@ -58,3 +59,4 @@ data/
 figs/
 .hydra
 exp/
+

@@ -1,0 +1,37 @@
+# Conda environment for the NeurIPS 2025 "Bi-level RL" repo.
+#
+# This is a slightly hardened version of the repo's own conda_env.yml:
+# - explicit conda-forge channel for better 3.6 wheel availability
+# - numpy pinned to 1.19.2 to match the author's working env
+#   (inferred from the `=2.0` pip log at the repo root)
+# - cython pinned to 0.29.37 so mujoco_py 2.1.2.14 can build
+# - no `bazel` (the repo does not actually need it, and it pulls in
+#   a java runtime that fights python 3.6 on modern conda)
+#
+# Target use: Linux x86_64 only. Do not use on macOS arm64.
+
+name: mrn
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.6.13
+  - pip=21.3.1
+  - numpy=1.19.2
+  - cython=0.29.37
+  - cffi=1.14.6
+  - pyparsing
+  - absl-py
+  - pytorch=1.4.0
+  - cudatoolkit=10.1
+  - pip:
+      - termcolor
+      - tb-nightly
+      - imageio==2.15.0
+      - imageio-ffmpeg
+      - matplotlib
+      - glfw==1.11.2
+      - scikit-image
+      - fasteners==0.19
+      - git+https://github.com/facebookresearch/hydra@0.11_branch
+      - git+https://github.com/deepmind/dm_control.git@python3.6_eol
